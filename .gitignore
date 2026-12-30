@@ -1,0 +1,18 @@
+.venv/
+node_modules/
+.atlas/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[co]
+*.log
+*.pid
+.env
+artifacts/*.zip
+artifacts/*.json
+artifacts/tmp/
+
+
+# Reviewed raw UK XML is hydrated locally, never tracked in this public repository.
+data/law/ukpga-2008-27-s1.xml
+data/law/ukpga-2008-27-s4.xml

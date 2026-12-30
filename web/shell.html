@@ -1,0 +1,79 @@
+<a href="#main" class="skip">Skip to workbench</a>
+<div id="studio">
+  <aside class="rail" id="rail">
+    <div class="brand">civitas-atlas-42</div>
+    <div class="section">Workspace</div>
+    <nav aria-label="Workspace" id="nav"></nav>
+    <div class="section recents">Investigations</div>
+    <div id="recent"></div>
+    <div class="railend">
+      <button class="plain" data-action="about">
+        <i data-lucide="circle-help"></i>Studio guide
+      </button>
+      <div class="node">
+        <span class="dot pulse"></span>
+        <div><b>Local workspace</b><small id="node">Connecting…</small></div>
+      </div>
+    </div>
+  </aside>
+  <section class="desk">
+    <header class="top">
+      <button
+        class="icon mobilemenu"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="rail"
+        data-action="menu"
+      >
+        <i data-lucide="menu"></i>
+      </button>
+      <button
+        class="find"
+        aria-label="Search indicators, laws, sources"
+        aria-keyshortcuts="Control+k Meta+k"
+        data-action="search"
+      >
+        <i data-lucide="search"></i
+        ><span>Search indicators, laws, sources…</span><kbd>⌘ K</kbd>
+      </button>
+      <div class="grow"></div>
+      <button
+        type="button"
+        id="help-mode"
+        data-help="help-mode"
+        aria-label="Explain a control"
+        aria-pressed="false"
+      >
+        ?
+      </button>
+      <button class="plain assist" aria-label="Copilot" data-action="copilot">
+        <i data-lucide="sparkles"></i><span>Copilot</span>
+      </button>
+      <span class="divider"></span>
+      <button class="btnx" aria-label="Save" data-action="save">
+        <i data-lucide="bookmark"></i><span>Save</span>
+      </button>
+      <button class="btnx primary" aria-label="Export" data-action="export">
+        <i data-lucide="download"></i><span>Export</span>
+      </button>
+    </header>
+    <div id="help-guide" role="status" hidden>
+      Choose a control to read its explanation. Tap ? again or press Escape to
+      exit.
+    </div>
+    <div id="status" role="status" aria-live="polite"></div>
+    <main id="main" tabindex="-1">
+      <div class="boot">Verifying the local snapshot…</div>
+    </main>
+  </section>
+</div>
+<dialog id="modal" aria-labelledby="modtitle">
+  <div class="modalhead">
+    <h2 id="modtitle"></h2>
+    <button class="icon" data-action="close" aria-label="Close dialog">
+      <i data-lucide="x"></i>
+    </button>
+  </div>
+  <div id="modbody"></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>

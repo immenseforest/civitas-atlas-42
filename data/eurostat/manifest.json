@@ -1,0 +1,7 @@
+{
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho07a?lang=en&freq=A&unit=PC&rskpovth=TOTAL&age=TOTAL&sex=T&geo=DE&geo=FR&geo=NL&geo=SE&time=2015&time=2016&time=2017&time=2018&time=2019&time=2020&time=2021&time=2022&time=2023&time=2024",
+  "sha256": "6e6996a50bfa81fbf9022ec5befeb2695cd5ecb383aae825a93a70cda050df1b",
+  "retrieved": "2026-12-30T08:45:19+00:00",
+  "etag": null,
+  "last_modified": null
+}

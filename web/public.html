@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'none'; worker-src 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>civitas-atlas-42 · Public data studio</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./context.css" />
+    <script src="./vendor/echarts.min.js" defer></script>
+    <script src="./vendor/lucide.min.js" defer></script>
+    <script type="module" src="./public.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to workbench</a>
+    <div id="studio">
+      <header class="top">
+        <div class="brand">civitas-atlas-42</div>
+        <div class="grow"></div>
+        <button class="plain" data-action="about" aria-label="Data guide">
+          <i data-lucide="book-open"></i><span>Data guide</span>
+        </button>
+        <button
+          type="button"
+          id="help-mode"
+          data-help="help-mode"
+          aria-label="Explain a control"
+          aria-pressed="false"
+        >
+          ?
+        </button>
+      </header>
+      <div id="help-guide" role="status" hidden>
+        Pick a control for an explanation. Press Escape to exit help.
+      </div>
+      <div id="status" role="status" aria-live="polite"></div>
+      <main id="main" tabindex="-1">
+        <div class="boot" role="status">Opening the indicator snapshot…</div>
+      </main>
+      <footer class="inset note">
+        Calculations stay in this browser. Reloading clears selections. External
+        links open publisher sites.<br />The World Bank, World Development
+        Indicators · Selected countries and years, reformatted.
+        <a
+          href="https://creativecommons.org/licenses/by/4.0/"
+          rel="noopener noreferrer"
+          target="_blank"
+          >CC BY 4.0</a
+        >
+        ·
+        <a
+          href="https://data.worldbank.org/summary-terms-of-use"
+          rel="noopener noreferrer"
+          target="_blank"
+          >World Bank terms</a
+        >. Check indicator-specific conditions and retain attribution before
+        reuse.
+      </footer>
+    </div>
+    <dialog id="modal" aria-labelledby="modtitle">
+      <div class="modalhead">
+        <h2 id="modtitle"></h2>
+        <button class="icon" data-action="close" aria-label="Close dialog">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div id="modbody"></div>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
