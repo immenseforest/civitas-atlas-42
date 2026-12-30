@@ -1,0 +1,83 @@
+name: Windows launcher smoke test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/windows-smoke.yml'
+      - 'run.cmd'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - 'requirements.txt'
+      - 'atlas/**'
+      - 'web/**'
+      - 'data/**'
+
+permissions:
+  contents: read
+
+jobs:
+  windows-launch:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          path: Civitas Atlas
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Cold start through run.cmd and verify pinned results
+        shell: pwsh
+        working-directory: Civitas Atlas
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python -c "import sys, platform; print(sys.version, platform.platform(), platform.machine())"
+          if (Test-Path .venv) { throw 'Expected a clean checkout without a virtual environment.' }
+          $stdout = Join-Path $env:RUNNER_TEMP 'civitas-launch-out.txt'
+          $stderr = Join-Path $env:RUNNER_TEMP 'civitas-launch-err.txt'
+          $stdinFile = Join-Path $env:RUNNER_TEMP 'civitas-launch-in.txt'
+          New-Item -ItemType File -Path $stdinFile -Force | Out-Null
+          $proc = Start-Process -FilePath $env:ComSpec -ArgumentList '/d','/c','call run.cmd' -WorkingDirectory (Get-Location).Path -RedirectStandardInput $stdinFile -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru
+          $url = 'http://127.0.0.1:8765'
+          try {
+            $ready = $false
+            $deadline = (Get-Date).AddMinutes(10)
+            while ((Get-Date) -lt $deadline) {
+              $proc.Refresh()
+              if ($proc.HasExited) { throw "run.cmd exited early: $($proc.ExitCode)" }
+              try {
+                $page = Invoke-WebRequest -Uri "$url/" -TimeoutSec 5
+                if ($page.StatusCode -eq 200 -and $page.Content -match 'civitas-atlas-42') {
+                  $ready = $true
+                  break
+                }
+              } catch {
+                Start-Sleep -Seconds 3
+              }
+            }
+            if (-not $ready) { throw 'The app did not become ready before the deadline.' }
+            $catalog = Invoke-RestMethod -Uri "$url/api/v1/catalog" -TimeoutSec 60
+            if ($catalog.count -ne 7525 -or $catalog.missing -ne 518) { throw 'Pinned catalog coverage differs.' }
+            $plan = @{ x = 'NY.GDP.PCAP.KD'; y = 'SI.POV.GINI'; countries = @('CAN','AUS','USA'); start = 2000; end = 2024; strict = $false }
+            $body = @{ plan = $plan } | ConvertTo-Json -Depth 5
+            $summary = (Invoke-RestMethod -Uri "$url/api/v1/analyze" -Method Post -ContentType 'application/json' -Body $body -TimeoutSec 60).result.summary
+            if ($summary.n -ne 57 -or $summary.total -ne 75 -or $null -eq $summary.pearson -or [Math]::Abs($summary.pearson - 0.7087141269) -gt 0.000001) { throw "Unexpected default result: $($summary | ConvertTo-Json -Compress)" }
+            Write-Host "Default: $($summary.n)/$($summary.total), r = $($summary.pearson)"
+            $plan.strict = $true
+            $body = @{ plan = $plan } | ConvertTo-Json -Depth 5
+            $summary = (Invoke-RestMethod -Uri "$url/api/v1/analyze" -Method Post -ContentType 'application/json' -Body $body -TimeoutSec 60).result.summary
+            if ($summary.n -ne 27 -or $summary.total -ne 75 -or $null -eq $summary.pearson -or [Math]::Abs($summary.pearson - 0.5304976028) -gt 0.000001) { throw "Unexpected strict result: $($summary | ConvertTo-Json -Compress)" }
+            Write-Host "Strict: $($summary.n)/$($summary.total), r = $($summary.pearson)"
+            Write-Host 'Windows launcher, HTTP shell, catalog and both pinned analyses passed.'
+          } finally {
+            $proc.Refresh()
+            if (-not $proc.HasExited) { & taskkill.exe /PID $proc.Id /T /F | Out-Null }
+            Write-Host 'Launcher stdout:'
+            Get-Content $stdout -ErrorAction SilentlyContinue
+            Write-Host 'Launcher stderr:'
+            Get-Content $stderr -ErrorAction SilentlyContinue
+          }
