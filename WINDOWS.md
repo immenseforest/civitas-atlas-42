@@ -1,6 +1,6 @@
 # Run civitas-atlas-42 on Windows 11
 
-**Status:** Windows instructions and launcher reviewed against the packaged source and locked dependencies. They have not yet been executed on Windows hardware. The Linux launcher has its own tests; those do not establish Windows compatibility.
+**Status:** Windows instructions and launcher reviewed against the packaged source and locked dependencies. They have not yet been executed on Windows hardware. The Linux launcher has its own tests; those do not establish Windows compatibility. A [Windows x64 continuous-integration smoke test](https://github.com/immenseforest/civitas-atlas-42/actions/workflows/windows-smoke.yml) now runs the actual `run.cmd` from a clean checkout on a GitHub-hosted Windows Server runner, then checks the HTTP page, catalogue counts and both pinned GDP/Gini results. Follow the workflow results for the current evidence. A green Windows Server run is not a test of the Windows 11 desktop file association, security settings or your particular hardware.
 
 ## 1. Prepare the project
 
