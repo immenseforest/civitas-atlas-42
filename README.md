@@ -22,6 +22,22 @@ A local, single-user research studio for comparing official annual indicators, i
 
 ## Launch
 
+### Windows 11 (x64)
+
+1. Install [Python 3.12 (64-bit)](https://www.python.org/downloads/).
+2. Download this repository as a ZIP from **Code → Download ZIP**, then choose **Extract All**. Open the extracted folder containing `run.cmd`.
+3. Double-click `run.cmd`, or open PowerShell in the project folder and run:
+
+   ```powershell
+   cmd.exe /d /k .\run.cmd
+   ```
+
+4. Wait for Uvicorn to report that it is running, then browse to [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Stop by pressing Ctrl+C in the launcher window.
+
+The first run requires internet access for pinned Python packages. See the [complete Windows setup and troubleshooting guide](WINDOWS.md) and [Windows launcher CI results](https://github.com/immenseforest/civitas-atlas-42/actions/workflows/windows-smoke.yml). CI checks a clean launch on a Windows Server x64 runner; it does not establish Windows 11 desktop compatibility by itself.
+
+### Linux and macOS
+
 From the project directory on Linux or macOS, use Python 3.12 and [uv](https://docs.astral.sh/uv/getting-started/installation/). The first launch installs the frozen runtime if a virtual environment is absent. Browser assets, selected statistical source responses and eight US legal excerpts are already in the project. Optional UK XML evidence must be installed separately using the [UK setup instructions](docs/UK-RETRIEVAL.md#optional-setup-in-a-public-checkout); default operation never auto-downloads it. No API key, model, Node process or R installation is required to use the studio.
 
 ```sh
